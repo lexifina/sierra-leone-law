@@ -1,0 +1,11 @@
+# Section 16
+
+## Presumption of death and dissolution of marriage
+
+16.—(1) Any married person who alleges that reasonable grounds exist for supposing that the other party to the marriage is dead may, if he is domiciled in England, present a petition to the court to have it presumed that the other party is dead and to have the marriage dissolved, and the court, if satisfied that such reasonable grounds exist, may make a decree of presumption of death and of dissolution of the marriage.
+
+(2) In any such proceedings the fact that for a period of seven years or upwards the other party to the marriage has been continually absent from the petitioner, and the petitioner has no reason to believe that the other party has been living within that time, shall be evidence that he or she is dead until the contrary is proved.
+
+(3) Sections ten to thirteen of this Act shall apply to a petition and a decree under this section as they apply to a petition for divorce and a decree of divorce respectively.
+
+(4) In determining for the purposes of this section whether a woman is domiciled in England, her husband shall be treated as having died immediately after the last occasion on which she knew or had reason to believe him to be living.
