@@ -329,6 +329,11 @@ def check(files: dict[str, str], base: str, src: Path | None) -> bool:
 
 
 def main() -> None:
+    if len(sys.argv) > 1 and sys.argv[1] == 'named':
+        # Instruments named by the Constitution, kept as whole texts: see named_acts.py.
+        sys.path.insert(0, str(Path(__file__).resolve().parent))
+        import named_acts
+        return named_acts.main(sys.argv[2:])
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('--base', default=BASE, help='the commit holding the text before the Act')
     ap.add_argument('--commit', action='store_true')
