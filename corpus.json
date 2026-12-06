@@ -1,0 +1,21 @@
+{
+ "corpus": "sl/national/acts",
+ "path": "sierra-leone/national/acts",
+ "acts": 7,
+ "future_branch": "future",
+ "publisher": "SierraLII",
+ "name": "Sierra Leone",
+ "code": "SL",
+ "language": "en",
+ "coverage": "7 acts, 7 dated versions from 2019-06-27 to 2023-05-11; each act as enacted, later changes not applied",
+ "history": "as-enacted",
+ "history_from": "2019-06-27",
+ "record_to": "2026-10-29",
+ "checked_on": "2026-10-29",
+ "record_note": "Publisher: SierraLII.",
+ "in_force_trailer": "In-force",
+ "citation": {
+  "file": "([^/]+)/sec-0*([0-9]+[a-z]?)\\.md",
+  "cites": "([Ss]ection|s\\.|§) ?{n}([^0-9a-zA-Z]|$)"
+ }
+}
