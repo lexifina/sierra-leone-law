@@ -317,6 +317,31 @@ Held (685 files; a file can be a second copy of an Act):
 - 4: Gazette date N-N-N printed before the signing date N-N-N
 - 1: no Act number printed
 
+## slfleet: OCR, more Archive copies and a date-ordered rebuild (2026-12-05)
+
+Code: `scripts/slfleet` in the Lexifina monorepo (not in this repository). Fetching: SierraLII live (legislation, Gazettes, judgments; one request every 5 s), Sierra Leone Web live (3 s), WIPO Lex live, and Internet Archive copies of parliament.gov.sl (/uploads/acts/, /uploads/statutory_instruments/), the Law Officers' Department and other government sites (one request every 15 s). No challenge was got round; no proxy was used.
+
+OCR: prints with no usable text layer were read by Tesseract 5.4 (English, 300 dpi) on the build machine. 55 Acts here come from OCR; their commits say so (`Text-source: OCR of the scanned pages (Tesseract 5.4, eng, 300 dpi), not corrected`). The OCR text is not corrected by hand or by a model.
+
+Gates for every new text (OCR or text layer): its own Act number is in the text; at least 90% of its words are in an English law vocabulary built from the typed texts held; no run of 8 garbage tokens; an enacting formula; the end of the Act (Passed in Parliament, the Clerk's certificate); section numbers 1 to N found for at least 85%; no page repeated. The best copy of each Act wins (a text layer over OCR; official over secondary).
+
+Dating, in order: the date of commencement printed in the Act's bracket; a commencement day the Act states; if it leaves commencement to a later order, the day appointed by the commencement order or notice found among the statutory instruments read (Parliament's /uploads/statutory_instruments/ copies, Gazette pages), cited in `In-force-basis`, and held when none is found (the print's bracket date is not taken for such an Act); else the day of the Gazette it was published in (the print's "Supplement to the Sierra Leone Gazette ... dated ...", or SierraLII's record), the Act coming into operation on publication under the Constitution of Sierra Leone, 1991, s. 106(3), or for Acts published from 14 June 1978 to 30 September 1991 the Constitution of Sierra Leone, 1978, s. 53(3) ("An Act signed by the President shall come into operation on the date of its publication in the Gazette or such other date as may be prescribed therein or in any other enactment"). Acts before 14 June 1978 without a printed date are held.
+
+Rebuild: the history was rebuilt in date order (the repository had no forks; the earlier main is kept at `refs/backup/main-pre-slfleet-20261205`). Every earlier law commit is kept as it was (author, dates, message, files), except the eight Acts withdrawn in November (their commits and the correction commits are left out) and two folders named from a misread title, renamed `crown-lands-amendment/` and `petroleum-exploration-production-amendment/`. Documentation commits follow the law commits.
+
+Held: 149 prints of Acts (data/held.json, with the reason for each). Most common reasons:
+
+- no date of commencement and no Gazette date found in the print: 46
+- no enacting formula: not the text of the law: 38
+- commencement left to a later order or notice: 14
+- end of the Act not found: 12
+- vocabulary 0.883 < 0.9: 4
+- a page is repeated: 4
+- number 1 not found in the OCR text: 4
+- vocabulary 0.894 < 0.9: 2
+- number 10 not found in the OCR text: 2
+- number 5 not found in the OCR text: 2
+
 ## What AI did and did not do
 
 The scripts that read the sources and build this repository were written by Claude Code running Claude Opus 5.5 (`claude-opus-5-5`) under Lexifina's direction.
