@@ -344,12 +344,12 @@ Held: 149 prints of Acts (data/held.json, with the reason for each). Most common
 
 ## What AI did and did not do
 
-The scripts that read the sources and build this repository were written by Claude Code running Claude Opus 5.5 (`claude-opus-5-5`) under Lexifina's direction.
+The scripts that read the sources and build this repository were written by an AI model under Lexifina's direction.
 
 No model wrote, translated or corrected legal text. No model runs at build time. Every word of law in this repository comes from the official sources above.
 
 The commit messages are written by `build.py` from the source data.
 
 Model use at data-build time:
-- Claude Code (Claude Opus 5.5, claude-opus-5-5) wrote the configuration and the Constitution replay code and chose the acts. No model wrote, summarised or transformed legal text: the code is deterministic, and the amendment instructions are applied by code written for each instruction.
-- Claude Code (Claude Opus 5.5, claude-opus-5-5) wrote Lexifina's code and the Sierra Leone changes to the vendored Lexifina's code, and chose the sources. No model wrote, summarised or transformed legal text: the reader is deterministic code reading the PDFs' text layer.
+- An AI model wrote the configuration and the Constitution replay code and chose the acts. No model wrote, summarised or transformed legal text: the code is deterministic, and the amendment instructions are applied by code written for each instruction.
+- An AI model wrote Lexifina's code and the Sierra Leone changes to the vendored Lexifina's code, and chose the sources. No model wrote, summarised or transformed legal text: the reader is deterministic code reading the PDFs' text layer.
