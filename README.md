@@ -11,7 +11,7 @@ Part of [lexifina/global-law](https://github.com/lexifina/global-law), one git h
 
 **What is in it now:** the Constitution of Sierra Leone, 1991 with its amendments to 2016 (5 versions), and 237 Acts and Decrees as enacted, 1961 to 2025: 94 from Government Printing Department prints that Parliament published (Internet Archive copies), 56 from SierraLII, 82 from the same prints as copied by Sierra Leone Web, 1 as copied by WIPO Lex, 1 as copied by FAOLEX, 3 as published by government bodies (secondary copies say so in their commits). 55 of them were read by OCR from page scans (commits carry `Text-source: OCR of the scanned pages ...`, not corrected). Each Act is held as enacted, one version: as one file per section, or as one whole-text file, `text.md` (127 Acts, listed in [`STRUCTURE.md`](STRUCTURE.md)). [`REPRODUCE.md`](REPRODUCE.md) lists the sources and [`data/held.json`](data/held.json) what is held back, with reasons.
 
-Each act is a folder, one file per provision, plus a `README.md` listing its provisions (`employment/sec-071.md` is section 71 of the Employment Act, 2023, Act 15 of 2023: annual leave).
+Each act is a folder, one file per provision, plus a `README.md` listing its provisions (`acts/employment/sec-071.md` is section 71 of the Employment Act, 2023, Act 15 of 2023: annual leave). The Acts are in `acts/`, the other kinds in folders of their own (until 2026-12-17 every law folder was at the top; see [`STRUCTURE.md`](STRUCTURE.md)).
 
 The text is in English, the language Sierra Leone's laws are published in, as SierraLII and the Government Printing Department print it.
 
@@ -19,9 +19,9 @@ The text is in English, the language Sierra Leone's laws are published in, as Si
 
 | Question | Command |
 | --- | --- |
-| Every change to section 71 of the Employment Act | `git log -p --word-diff -- employment/sec-071.md` |
-| Which law wrote each line of section 71? | `git blame employment/sec-071.md` |
-| Every version of the Employment Act, with the day each took effect | `git log --format="%h %(trailers:key=In-force,valueonly,separator=) %an" -- employment ':!*/README.md'` |
+| Every change to section 71 of the Employment Act | `git log -p --word-diff -- acts/employment/sec-071.md employment/sec-071.md` |
+| Which law wrote each line of section 71? | `git blame acts/employment/sec-071.md` |
+| Every version of the Employment Act, with the day each took effect | `git log --format="%h %(trailers:key=In-force,valueonly,separator=) %an" -- acts/employment employment ':!*/README.md'` |
 | Section 71 as in force on 1 January 2024 | `python tools/on.py 2024-01-01 employment sec-071` |
 
 **Outside git**, we also host this record publicly, for free:
@@ -38,7 +38,7 @@ Both assistants read the record through the free Global law connector (MCP, `htt
 ```sh
 git clone --depth 1 https://github.com/lexifina/global-law && cd global-law
 python3 tools/countries.py add sierra-leone/national/acts
-python3 tools/law.py show 2026-01-01 sierra-leone/national/acts/employment/sec-071.md
+python3 tools/law.py show 2026-01-01 sierra-leone/national/acts/acts/employment/sec-071.md
 ```
 
 Opened in Claude Code, Cursor, VS Code or Codex, the clone also starts a local MCP server with the same tools ([MCP.md](https://github.com/lexifina/global-law/blob/main/MCP.md)).

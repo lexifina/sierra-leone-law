@@ -174,7 +174,7 @@ def build(repo, dry=False):
         if prev is None or (prev["src"] == "slweb" and src == "parl") or (prev["kind"] == "ocr" and it["kind"] == "digital"):
             items[key] = it
     items = sorted(items.values(), key=lambda x: (x["day"], x["year"], x["num"]))
-    seen = {p.name for p in Path(repo).iterdir()}
+    seen = {p.name for p in Path(repo).iterdir()} | {p.name for p in (Path(repo) / "acts").glob("*")}  # Acts are in acts/ since 2026-12-17
     for it in items:
         it["folder"] = slug_of(it["title"])
         while it["folder"] in seen:
@@ -188,7 +188,7 @@ def build(repo, dry=False):
         return items, held
     done = []
     for it in items:
-        d = Path(repo) / it["folder"]
+        d = Path(repo) / "acts" / it["folder"]
         d.mkdir()
         for ukey, u in it["units"].items():
             (d / f"{ukey}.md").write_bytes(u["text"].encode("utf8"))
@@ -216,7 +216,7 @@ def build(repo, dry=False):
         env = dict(os.environ, GIT_AUTHOR_NAME=label, GIT_AUTHOR_EMAIL=f"act-{it['year']}-{it['num']}@sierra-leone-law.invalid",
                    GIT_AUTHOR_DATE=stamp, GIT_COMMITTER_DATE=stamp, GIT_COMMITTER_NAME="Lexifina",
                    GIT_COMMITTER_EMAIL="sierra-leone-law@lexifina.com")
-        subprocess.run(["git", "-C", repo, "add", "--", it["folder"]], check=True)
+        subprocess.run(["git", "-C", repo, "add", "--", "acts/" + it["folder"]], check=True)
         subprocess.run(["git", "-C", repo, "commit", "-q", "-F", "-"], input=msg.encode(), env=env, check=True)
         done.append(it)
     res = ROOT / "build2_result.json"

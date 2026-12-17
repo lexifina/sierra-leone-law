@@ -16,7 +16,7 @@ for line in (ROOT / "orphans3.out").read_text("utf8").splitlines() if (ROOT / "o
     f, n = line.rsplit(" ", 1)
     orph[f] = int(n)
 out = {}
-for d in sorted(p for p in repo.iterdir() if p.is_dir() and not p.name.startswith((".", "tools", "data"))):
+for d in sorted(p for p in (repo / "acts").iterdir() if p.is_dir()):  # Acts are in acts/ since 2026-12-17
     secs = sorted(d.glob("sec-*.md"))
     if not secs:
         continue
