@@ -133,7 +133,7 @@ def build(repo, dry=False):
                           src=src, sha=sha, assent=assent.group(1) if assent else None,
                           pub=f"{pub.group(1)} on {pub.group(2)}" if pub else None, year=year, num=num, kind=kind))
     items.sort(key=lambda x: (x["day"], x["key"]))
-    seen = {p.name for p in Path(repo).iterdir()}
+    seen = {p.name for p in Path(repo).iterdir()} | {p.name for p in (Path(repo) / "acts").glob("*")}  # Acts are in acts/ since 2026-12-17
     for it in items:
         while it["folder"] in seen:
             it["folder"] += f"-{it['year']}"
@@ -145,7 +145,7 @@ def build(repo, dry=False):
             print("HELD", *h_)
         return items, held
     for k, it in enumerate(items):
-        d = Path(repo) / it["folder"]
+        d = Path(repo) / "acts" / it["folder"]
         d.mkdir()
         for ukey, u in it["units"].items():
             (d / f"{ukey}.md").write_bytes(u["text"].encode("utf8"))
@@ -162,7 +162,7 @@ def build(repo, dry=False):
                f"Source-sha256: {it['sha']}\nAct: {it['title']}\nProvisions: {len(it['units'])}\n")
         env = dict(os.environ, GIT_AUTHOR_NAME=it["label"], GIT_AUTHOR_EMAIL=email,
                    GIT_AUTHOR_DATE=f"{it['day']}T12:00:00+0000", GIT_COMMITTER_DATE=f"{it['day']}T12:00:00+0000")
-        subprocess.run(["git", "-C", repo, "add", "--", it["folder"]], check=True)
+        subprocess.run(["git", "-C", repo, "add", "--", "acts/" + it["folder"]], check=True)
         subprocess.run(["git", "-C", repo, "commit", "-q", "-F", "-"], input=msg.encode(), env=env, check=True)
         done.append(it)
     (ROOT / "leg_result.json").write_text(json.dumps(

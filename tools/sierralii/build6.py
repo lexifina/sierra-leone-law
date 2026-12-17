@@ -168,7 +168,7 @@ def meta_of(full):
 
 def build(repo, dry=False):
     have = build2.existing(repo)
-    seen = {p.name for p in Path(repo).iterdir()}
+    seen = {p.name for p in Path(repo).iterdir()} | {p.name for p in (Path(repo) / "acts").glob("*")}  # Acts are in acts/ since 2026-12-17
     items, held = {}, []
     for c in candidates():
         b = c["path"].read_bytes()
@@ -258,7 +258,7 @@ def build(repo, dry=False):
         return items, held
     done = []
     for it in items:
-        d = Path(repo) / it["folder"]
+        d = Path(repo) / "acts" / it["folder"]
         d.mkdir()
         body = f"# {it['title']}\n\n" + "\n\n".join(it["text"]) + "\n"
         (d / "text.md").write_bytes(body.encode("utf8"))
@@ -292,7 +292,7 @@ def build(repo, dry=False):
         env = dict(os.environ, GIT_AUTHOR_NAME=label, GIT_AUTHOR_EMAIL=f"act-{it['year']}-{it['num']}@sierra-leone-law.invalid",
                    GIT_AUTHOR_DATE=stamp, GIT_COMMITTER_DATE=stamp, GIT_COMMITTER_NAME="Lexifina",
                    GIT_COMMITTER_EMAIL="sierra-leone-law@lexifina.com")
-        subprocess.run(["git", "-C", repo, "add", "--", it["folder"]], check=True)
+        subprocess.run(["git", "-C", repo, "add", "--", "acts/" + it["folder"]], check=True)
         subprocess.run(["git", "-C", repo, "commit", "-q", "-F", "-"], input=msg.encode(), env=env, check=True)
         done.append(it)
     (ROOT / "build6_result.json").write_text(json.dumps(

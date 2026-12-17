@@ -17,10 +17,12 @@ for msg in log.split("\x1e"):
     day = re.search(r"^In-force: (.+)$", msg, re.M).group(1)
     sec = "secondary copy" if "Source-status:" in msg else "official print"
     folder = None
-    for d in repo.iterdir():
+    # each law folder sits in a folder for its kind since 2026-12-17 (acts/, decrees/, ordinances/, ...)
+    for d in (x for k in repo.iterdir() if k.is_dir() and k.name not in ("constitution", "data", "foreign", "tools")
+              for x in k.iterdir() if x.is_dir()):
         t = d / "text.md"
         if t.exists() and t.read_text("utf8").startswith(f"# {act}\n"):
-            folder = d.name
+            folder = f"{d.parent.name}/{d.name}"
     if folder:
         rows.append((folder, act, law, day, sec))
 rows.sort()
