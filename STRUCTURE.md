@@ -11,7 +11,8 @@ its year, `finance-2016/`), in a folder for its kind of instrument:
   repealed (`past-constitutions/constitution-sierra-leone-1978/`).
 - `foreign/`: foreign laws Sierra Leone law names, as reference texts (`foreign/united-kingdom/1950-matrimonial-causes-act/`).
 - `data/`: tables the tools read (`laws.csv`, `versions.json`, `commits.csv`, and `folders.json`, which maps each law
-  folder's name before 2026-12-17 to its path now); `tools/`: the build, append, check and reading scripts (`on.py`
+  folder's name before 2026-12-17 to its path now; `paths.json` holds the same map,
+  with the rules for a new law's folder, in the form the shared publisher reads); `tools/`: the build, append, check and reading scripts (`on.py`
   reads a law on a given day; `layout.py` says where each law's folder sits); `vulnerabilities/` and `visualisations/`.
 
 Until 2026-12-17 every law folder was at the top of the repository (`employment/`). The commit `Layout: Acts in acts/,
