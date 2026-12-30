@@ -316,7 +316,7 @@ Held (685 files; a file can be a second copy of an Act):
 
 ## slfleet: OCR, more Archive copies and a date-ordered rebuild (2026-12-05)
 
-Code: Lexifina's build scripts. Fetching: SierraLII live (legislation, Gazettes, judgments), Sierra Leone Web live (3 s), WIPO Lex live, and Internet Archive copies of parliament.gov.sl (/uploads/acts/, /uploads/statutory_instruments/), the Law Officers' Department and other government sites. No proxy was used.
+Code: Lexifina's build scripts. Fetching: SierraLII live (legislation, Gazettes, judgments), Sierra Leone Web live (3 s), WIPO Lex live, and Internet Archive copies of parliament.gov.sl (/uploads/acts/, /uploads/statutory_instruments/), the Law Officers' Department and other government sites.
 
 OCR: prints with no usable text layer were read by Tesseract 5.4 (English, 300 dpi) on the build machine. 55 Acts here come from OCR; their commits say so (`Text-source: OCR of the scanned pages (Tesseract 5.4, eng, 300 dpi), not corrected`).
 
